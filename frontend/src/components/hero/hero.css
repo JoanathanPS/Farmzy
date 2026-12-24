@@ -97,6 +97,10 @@
   background: #fff;
 }
 
+.hero-bill .bill {
+  max-width: 26rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero {
     height: 560svh;
