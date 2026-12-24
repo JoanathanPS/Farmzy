@@ -1,0 +1,448 @@
+.market {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+}
+
+.market-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1rem var(--gutter);
+  background: var(--color-sky);
+}
+
+.market-main {
+  flex: 1;
+  padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) 5rem;
+}
+
+.market-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1rem var(--gutter);
+  background: var(--color-sky);
+}
+
+.split {
+  display: grid;
+  gap: 3.5rem clamp(2.5rem, 6vw, 6rem);
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .place .split {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+
+/* Forms */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.1rem;
+  margin-top: 1.75rem;
+}
+
+.fields label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.fields .wide,
+.fields .form-error {
+  grid-column: 1 / -1;
+}
+
+.fields :is(input, select) {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.6rem;
+  background: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.form-error {
+  color: var(--color-tomato);
+  font-weight: 700;
+}
+
+/* Orders */
+.order-list li {
+  padding-block: 1.75rem;
+  border-bottom: 2px solid rgb(23 36 107 / 0.18);
+}
+
+.order-list li:last-child {
+  border-bottom: 0;
+}
+
+.order-list h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.order-list h2 a:hover {
+  text-decoration: underline;
+}
+
+.order-bar {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.9rem;
+}
+
+.order-bar p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.45rem;
+}
+
+.order-left {
+  margin-left: auto;
+  color: var(--color-tomato);
+  font-weight: 700;
+}
+
+.bar {
+  display: flex;
+  height: 1.6rem;
+  gap: 3px;
+}
+
+.bar span {
+  min-width: 3px;
+  flex: 1 1 0;
+  border-radius: 4px;
+}
+
+.bar .ask {
+  background: var(--color-tomato);
+}
+
+.bar .supply {
+  background: var(--color-leaf);
+}
+
+.bar .mine {
+  box-shadow: inset 0 0 0 4px var(--color-ink);
+}
+
+.bar .left {
+  border: 2px dashed var(--color-tomato);
+}
+
+.big-kg {
+  font-size: clamp(3.5rem, 11vw, 9rem);
+  font-stretch: 108%;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.big-kg span {
+  display: inline-block;
+  font-size: 0.42em;
+  letter-spacing: -0.02em;
+}
+
+.notice {
+  max-width: 44rem;
+  margin-bottom: 2.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.6rem;
+  background: var(--color-ink);
+  color: var(--color-sky);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.rows {
+  margin-top: 0.75rem;
+}
+
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 2px solid rgb(23 36 107 / 0.18);
+  font-size: 1.25rem;
+}
+
+.rows li > :last-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.offers > li {
+  padding-block: 2rem;
+  border-bottom: 2px solid rgb(23 36 107 / 0.18);
+}
+
+.offers > li:last-child {
+  border-bottom: 0;
+}
+
+.offers h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.state {
+  font-weight: 700;
+}
+
+.state.agreed {
+  color: var(--color-leaf);
+}
+
+.open-bill {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  background: var(--color-bill);
+  font-variant-numeric: tabular-nums;
+}
+
+.open-bill caption {
+  padding: 0.9rem 1rem 0.2rem;
+  border-radius: 0.6rem 0.6rem 0 0;
+  background: var(--color-bill);
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+.open-bill :is(th, td) {
+  padding: 0.45rem 1rem;
+  text-align: right;
+}
+
+.open-bill th:first-child {
+  text-align: left;
+}
+
+.open-bill thead th {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.open-bill tbody th {
+  font-weight: 500;
+}
+
+.open-bill tbody td {
+  font-weight: 600;
+}
+
+.open-bill tfoot :is(th, td) {
+  padding-block: 0.8rem;
+  border-top: 2px solid var(--color-ink);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+@media (max-width: 30rem) {
+  .open-bill :is(th, td) {
+    padding-inline: 0.6rem;
+    font-size: 1rem;
+  }
+}
+
+/* The farmer's screen: one decision for each card. */
+.lang {
+  display: flex;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  font-weight: 700;
+}
+
+.lang a {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+  padding-inline: 1rem;
+}
+
+.lang a:focus-visible {
+  outline-offset: -6px;
+}
+
+.lang a[aria-current] {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.farm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.farm-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--color-sky);
+}
+
+.farm-card h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.farm-kg {
+  font-size: clamp(3.75rem, 9vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.farm-card .order-bar {
+  margin-block: 0.5rem 0.75rem;
+}
+
+.farm-card .order-left {
+  color: var(--color-ink);
+}
+
+.farm-card.said-yes {
+  background: var(--color-leaf);
+  color: #fff;
+}
+
+.farm-card.said-yes .btn-yes {
+  border-color: #fff;
+  background: #fff;
+  color: var(--color-leaf);
+}
+
+.farm-card.said-yes .btn-plain {
+  border-color: #fff;
+}
+
+.farm-card.said-yes .btn-plain:hover {
+  background: #fff;
+  color: var(--color-leaf);
+}
+
+.farm-card.said-yes .form-error {
+  color: #fff;
+}
+
+.farm-card.quiet {
+  background: none;
+  box-shadow: inset 0 0 0 2px rgb(23 36 107 / 0.25);
+}
+
+.farm-step {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid rgb(255 255 255 / 0.45);
+}
+
+/* Leftovers */
+.leftovers > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 1.5rem;
+  align-items: baseline;
+  padding-block: 1.5rem;
+  border-bottom: 2px solid rgb(23 36 107 / 0.18);
+}
+
+.leftovers > li:last-child {
+  border-bottom: 0;
+}
+
+.leftovers h3 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.leftover-time {
+  color: var(--color-tomato);
+  font-weight: 700;
+}
+
+.leftover-price {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.leftovers form {
+  margin-top: 0.75rem;
+}
+
+.leftovers .state {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 30rem) {
+  .leftovers > li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A farmer's Place */
+.place-sign {
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+  border-radius: 1rem;
+  background: var(--color-ink);
+  color: var(--color-sky);
+}
+
+.place-sign h1 {
+  font-size: clamp(3rem, 10vw, 8.5rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.place-sign p {
+  margin-top: 1rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+.place-share {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--color-sky);
+}
+
+.qr {
+  width: 100%;
+  max-width: 14rem;
+}

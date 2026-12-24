@@ -1,21 +1,25 @@
 @import "tailwindcss";
 
+/* Every colour comes from the farm scene in the hero. See DESIGN.md. */
 @theme {
   --font-sans: var(--font-anek), system-ui, sans-serif;
-  --color-ink: #17246b; /* carbon-paper blue */
+  --color-ink: #17246b;
+  --color-ink-soft: #2a3a94;
   --color-sky: #cfe9f5;
-  --color-leaf: #0f5a30;
   --color-crate: #ffc61a;
-  --color-tomato: #e2371b;
-  --color-bill: #f9c3ce; /* the pink copy */
+  --color-bill: #f9c3ce; /* the pink copy of a market bill */
+  --color-tomato: #cf2e13;
+  --color-leaf: #0f5a30; /* only for "yes" */
 }
 
 :root {
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  accent-color: var(--color-tomato);
 }
 
 html {
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -31,27 +35,55 @@ body {
   line-height: 1.5;
 }
 
+::selection {
+  background: var(--color-ink);
+  color: var(--color-sky);
+}
+
 :focus-visible {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid currentColor;
   outline-offset: 3px;
 }
 
-.on-dark :focus-visible {
-  outline-color: #fff;
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.wordmark {
+  padding-block: 0.6rem;
+  font-size: 1.6rem;
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .title {
-  font-size: clamp(2.1rem, 4.6vw, 4rem);
-  font-stretch: 110%;
+  font-size: clamp(2.2rem, 4.8vw, 4.25rem);
+  font-stretch: 108%;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
+}
+
+.title-s {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
 }
 
 .link {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
 .link:hover {
@@ -63,11 +95,31 @@ body {
   min-height: 3rem;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem 1.25rem;
+  padding: 0.5rem 1.35rem;
   border: 2px solid var(--color-ink);
-  border-radius: 4px;
+  border-radius: 0.6rem;
   font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    scale 0.12s;
+}
+
+.btn:active {
+  scale: 0.98;
+}
+
+.btn:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.btn-big {
+  width: 100%;
+  min-height: 4rem;
+  font-size: 1.3rem;
 }
 
 .btn-solid {
@@ -76,21 +128,192 @@ body {
 }
 
 .btn-solid:hover {
-  background: #0d1647;
+  background: var(--color-ink-soft);
 }
 
-.btn-plain {
-  background: #fff;
+.btn-yes {
+  border-color: var(--color-leaf);
+  background: var(--color-leaf);
+  color: #fff;
+}
+
+.btn-yes:hover {
+  background: #0a4323;
 }
 
 .btn-plain:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+/* Native range inputs. */
+.range {
+  --track: 12px;
+  --thumb: 32px;
+  --fill: calc((var(--value) - var(--min)) / (var(--max) - var(--min)) * 100%);
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--color-tomato) var(--fill), rgb(23 36 107 / 0.2) var(--fill));
+}
+
+.range::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  appearance: none;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--color-tomato);
+  box-shadow: 0 0 0 2px var(--color-ink);
+}
+
+.range::-moz-range-track {
+  height: var(--track);
+  border-radius: 99px;
+  background: rgb(23 36 107 / 0.2);
+}
+
+.range::-moz-range-progress {
+  height: var(--track);
+  border-radius: 99px;
+  background: var(--color-tomato);
+}
+
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--color-tomato);
+  box-shadow: 0 0 0 2px var(--color-ink);
+}
+
+/* The buyer, farmer and helper tabs. */
+.market-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+
+.market-nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.9rem;
+  border-radius: 0.6rem;
+}
+
+@media (max-width: 30rem) {
+  .market-nav {
+    margin-inline: -0.6rem;
+    font-size: 1rem;
+  }
+
+  .market-nav a {
+    padding-inline: 0.6rem;
+  }
+}
+
+.market-nav a:hover {
+  background: rgb(23 36 107 / 0.1);
+}
+
+.market-nav a[aria-current] {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+/* Landing page */
+.site-head {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-inline: var(--gutter);
+  background: var(--color-sky);
+}
+
+.site-head .btn {
+  padding-inline: 1.1rem;
+  white-space: nowrap;
+}
+
+.link-quiet {
+  padding-block: 0.6rem;
+}
+
+.link-quiet:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.doors {
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.doors a {
+  display: grid;
+  gap: 0.25rem 3rem;
+  align-items: baseline;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 1.4rem var(--gutter);
+  border-top: 2px solid var(--color-ink);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.doors a:is(:hover, :focus-visible) {
   background: var(--color-crate);
 }
 
-/* The bill: pink paper, torn along the bottom edge. */
+.doors a:focus-visible {
+  outline-offset: -6px;
+}
+
+.doors strong {
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.doors span {
+  font-size: 1.25rem;
+}
+
+@media (min-width: 60rem) {
+  .doors a {
+    grid-template-columns: 1fr 22rem;
+  }
+}
+
+@media (max-height: 36rem) and (min-aspect-ratio: 5/4) {
+  .site-head {
+    height: 3.5rem;
+  }
+}
+
+/* The pink copy from a market bill book, with a torn edge. Sized in em, so it scales with its text. */
 .bill {
-  --tooth: 14px;
-  padding: 1.25rem 1.25rem calc(1.25rem + var(--tooth));
+  --tooth: 0.75em;
+  padding: 1.1em 1.1em calc(1em + var(--tooth));
   background: var(--color-bill);
   mask:
     linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
@@ -104,7 +327,7 @@ body {
 }
 
 .bill caption {
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.6em;
   border-bottom: 3px solid var(--color-ink);
   text-align: left;
 }
@@ -113,8 +336,8 @@ body {
   display: block;
 }
 
-.bill-crop {
-  font-size: 1.6rem;
+.bill .bill-crop {
+  font-size: 1.45em;
   font-weight: 800;
   line-height: 1.1;
 }
@@ -129,72 +352,20 @@ body {
   font-weight: 600;
 }
 
-.bill th,
-.bill td {
-  padding-block: 0.4rem;
+.bill :is(th, td) {
+  padding-block: 0.3em;
   border-bottom: 1px solid rgb(23 36 107 / 0.3);
 }
 
 .bill tfoot :is(th, td) {
-  padding-top: 0.7rem;
+  padding-top: 0.5em;
   border-bottom: 0;
-  font-size: 1.35rem;
+  font-size: 1.2em;
   font-weight: 800;
 }
 
 .bill tfoot .bill-order :is(th, td) {
   padding-top: 0;
-  font-size: 1rem;
+  font-size: 1em;
   font-weight: 500;
-}
-
-/* Native range inputs, styled like a weighing-scale beam. */
-.range {
-  --track: 10px;
-  --thumb: 30px;
-  --fill: calc((var(--value) - var(--min)) / (var(--max) - var(--min)) * 100%);
-  width: 100%;
-  height: 2.75rem;
-  margin: 0;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.range::-webkit-slider-runnable-track {
-  height: var(--track);
-  border-radius: 2px;
-  background: linear-gradient(to right, var(--color-ink) var(--fill), #fff var(--fill));
-  box-shadow: 0 0 0 2px var(--color-ink);
-}
-
-.range::-webkit-slider-thumb {
-  width: var(--thumb);
-  height: var(--thumb);
-  margin-top: calc((var(--track) - var(--thumb)) / 2);
-  appearance: none;
-  border: 3px solid var(--color-ink);
-  border-radius: 50%;
-  background: var(--color-tomato);
-}
-
-.range::-moz-range-track {
-  height: var(--track);
-  border-radius: 2px;
-  background: #fff;
-  box-shadow: 0 0 0 2px var(--color-ink);
-}
-
-.range::-moz-range-progress {
-  height: var(--track);
-  background: var(--color-ink);
-}
-
-.range::-moz-range-thumb {
-  box-sizing: border-box;
-  width: var(--thumb);
-  height: var(--thumb);
-  border: 3px solid var(--color-ink);
-  border-radius: 50%;
-  background: var(--color-tomato);
 }
