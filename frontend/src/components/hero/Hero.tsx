@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
 import { useRef } from "react";
 import { Bill } from "@/components/Bill";
 import { EXAMPLE_KG, EXAMPLE_SPLIT } from "@/lib/example";
@@ -56,17 +57,17 @@ export function Hero() {
 
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 0.6 },
+          scrollTrigger: { trigger: section, start: () => `top ${getComputedStyle(section.querySelector(".hero-stage")!).top}`, end: "bottom bottom", scrub: 0.6 },
         });
 
         const swap = (from: Element, to: Element, time: number) => {
-          tl.to(from, { autoAlpha: 0, y: -24, duration: 0.3 }, time);
-          tl.fromTo(to, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35 }, time + 0.3);
+          tl.to(from, { autoAlpha: 0, y: -10, duration: 0.3 }, time);
+          tl.fromTo(to, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, time + 0.3);
         };
 
         // Dawn turns to day over the whole story.
         tl.to(scene.querySelector("[data-dawn]"), { opacity: 0, duration: 5 }, 0);
-        tl.to(scene.querySelector("[data-sun]"), { y: id === "wide" ? -300 : -80, duration: 9 }, 0);
+        tl.to(scene.querySelector("[data-sun]"), { y: id === "wide" ? -90 : -50, duration: 9 }, 0);
 
         // 1. Small orders light up in the city.
         swap(section.querySelector("[data-intro]")!, beats[0], 0.8);
@@ -133,8 +134,8 @@ export function Hero() {
       };
 
       const motion = "(prefers-reduced-motion: no-preference)";
-      mm.add(`${motion} and (min-aspect-ratio: 1/1)`, () => play("wide"));
-      mm.add(`${motion} and (max-aspect-ratio: 9999/10000)`, () => play("tall"));
+      mm.add(`${motion} and (min-aspect-ratio: 4/5)`, () => play("wide"));
+      mm.add(`${motion} and (max-aspect-ratio: 7999/10000)`, () => play("tall"));
     },
     { scope: root },
   );
@@ -142,12 +143,8 @@ export function Hero() {
   return (
     <section ref={root} className="hero" aria-labelledby="hero-title">
       <div className="hero-stage">
-        <div className="hero-art">
-          <Scene layout={WIDE} />
-          <Scene layout={TALL} />
-        </div>
-
-        <div className="hero-intro" data-intro>
+        <div className="hero-words">
+        <div className="hero-step" data-intro>
           <h1 id="hero-title">The buyers come to the farm.</h1>
           <p lang="ta" className="hero-tamil">
             வாங்குபவர்கள் வயலுக்கு வருகிறார்கள்.
@@ -156,26 +153,31 @@ export function Hero() {
             Small orders from the city join into one bulk order. The farmer decides whether to sell.
           </p>
           <p className="hero-actions">
-            <a className="btn btn-solid" href="#how">
-              See how it works
-            </a>
-            <a className="btn btn-plain" href="#bill">
-              Try the bill
-            </a>
+            <Link className="btn btn-solid" href="/demand">
+              I want to buy
+            </Link>
+            <Link className="btn btn-plain" href="/farmer">
+              I’m a farmer
+            </Link>
           </p>
         </div>
 
         <ol className="hero-beats">
           {BEATS.map((beat) => (
-            <li key={beat.title} data-beat>
+            <li key={beat.title} className="hero-step" data-beat>
               <h2>{beat.title}</h2>
               <p>{beat.body}</p>
             </li>
           ))}
         </ol>
+        </div>
 
-        <div className="hero-bill" data-hero-bill>
-          <Bill split={EXAMPLE_SPLIT} kg={EXAMPLE_KG} />
+        <div className="hero-art">
+          <Scene layout={WIDE} />
+          <Scene layout={TALL} />
+          <div className="hero-bill" data-hero-bill>
+            <Bill split={EXAMPLE_SPLIT} kg={EXAMPLE_KG} />
+          </div>
         </div>
       </div>
     </section>

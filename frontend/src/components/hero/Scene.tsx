@@ -27,7 +27,7 @@ export type SceneLayout = {
 
 export const WIDE: SceneLayout = {
   id: "wide",
-  viewBox: "0 0 1600 900",
+  viewBox: "290 236 1090 664",
   size: [1600, 900],
   horizon: 470,
   sun: [975, 400],
@@ -67,7 +67,7 @@ export const WIDE: SceneLayout = {
 
 export const TALL: SceneLayout = {
   id: "tall",
-  viewBox: "0 0 500 1000",
+  viewBox: "42 395 426 565",
   size: [500, 1000],
   horizon: 545,
   sun: [150, 520],
@@ -280,13 +280,13 @@ function Van() {
 
 const at = ([x, y]: Point, scale = 1) => `translate(${x} ${y}) scale(${scale})`;
 
-/** The path a slip follows from its building to the order board. */
+/** The path a slip follows from its building to the top of the order board. */
 export function slipPath(l: SceneLayout, i: number) {
   const [sx, sy] = l.city[i];
   const [jx, jy] = l.join;
   const [bx, by] = l.board;
   const lift = 150 * l.scale;
-  return `M${sx} ${sy - lift} C${sx} ${sy + 20} ${jx + 30} ${jy - 90} ${jx} ${jy - 30} S${bx} ${by - 190 * l.scale} ${bx} ${by - 110 * l.scale}`;
+  return `M${sx} ${sy - lift} C${sx} ${sy + 20} ${jx + 30} ${jy - 90} ${jx} ${jy - 30} S${bx} ${by - 270 * l.scale} ${bx} ${by - 184 * l.scale}`;
 }
 
 /** The van drives the same road, then turns into the yard. */
@@ -304,36 +304,51 @@ export function Scene({ layout: l }: { layout: SceneLayout }) {
   const [yx, yy] = l.yard;
   const hz = l.horizon;
   const crates = ["blue", "yellow", "green"] as const;
-  const rows = Array.from({ length: 15 }, (_, i) => i - 7);
+  const rows = Array.from({ length: 49 }, (_, i) => i - 24);
+
+  // Both start and end level, so the mirrored copies join without a crease.
+  const low = hz - 14;
+  const hills = `M-1 ${low}C${w * 0.06} ${low} ${w * 0.08} ${low - 46 * l.scale} ${w * 0.16} ${low - 46 * l.scale}S${w * 0.27} ${low + 6} ${w * 0.4} ${low + 6}S${w * 0.7} ${low - 40 * l.scale} ${w * 0.82} ${low - 40 * l.scale}S${w * 0.94} ${low} ${w + 1} ${low}V${hz + 80}H-1z`;
+  const field = `M-1 ${hz + 30}C${w * 0.2} ${hz + 30} ${w * 0.3} ${hz + 4} ${w * 0.55} ${hz + 4}S${w * 0.9} ${hz + 30} ${w + 1} ${hz + 30}V${h + 2}H-1z`;
+  // Dawn starts just below the top of the box, so the sky behind the words carries on into the scene.
+  const plain = (Number(l.viewBox.split(" ")[1]) + 25) / (hz + 60);
+  // The land is mirrored on both sides, so it reaches the edges of any window.
+  const sides = ["", "scale(-1 1)", `translate(${2 * w} 0) scale(-1 1)`];
 
   return (
     <svg
       className={`scene scene-${l.id}`}
       data-scene={l.id}
       viewBox={l.viewBox}
-      preserveAspectRatio="xMidYMax slice"
+      preserveAspectRatio="xMidYMax meet"
       aria-hidden="true"
       focusable="false"
     >
       <defs>
         <linearGradient id={`${l.id}-dawn`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#BFD3F2" />
-          <stop offset="0.55" stopColor="#FAD0C8" />
+          <stop offset={plain} stopColor="#CFE9F5" />
+          <stop offset={(1 + plain) / 2} stopColor="#FAD0C8" />
           <stop offset="1" stopColor="#FFDC8A" />
         </linearGradient>
         <clipPath id={`${l.id}-field`}>
-          <path d={`M0 ${hz + 40}Q${w * 0.35} ${hz - 14} ${w} ${hz + 26}V${h}H0z`} />
+          {sides.map((side) => (
+              <path key={side} transform={side} d={field} />
+            ))}
         </clipPath>
       </defs>
 
-      <rect width={w} height={h} fill="#CFE9F5" />
-      <rect data-dawn width={w} height={hz + 60} fill={`url(#${l.id}-dawn)`} />
+      <rect x={-2 * w} y={-2 * h} width={5 * w} height={3 * h} fill="#CFE9F5" />
+      <rect data-dawn x={-2 * w} width={5 * w} height={hz + 60} fill={`url(#${l.id}-dawn)`} />
       <circle data-sun cx={l.sun[0]} cy={l.sun[1]} r={58 * l.scale} fill="#FFC61A" />
 
-      <path
-        d={`M0 ${hz - 10}Q${w * 0.14} ${hz - 90 * l.scale} ${w * 0.3} ${hz - 16}T${w * 0.62} ${hz - 24}T${w} ${hz - 40}V${hz + 80}H0z`}
-        fill="#8CC7A1"
-      />
+      {sides.map((side) => (
+        <path
+          key={side}
+          transform={side}
+          d={hills}
+          fill="#8CC7A1"
+        />
+      ))}
 
       {l.city.map((p, i) => (
         <g key={i} transform={at([p[0], p[1] + 6], l.cityScale)}>
@@ -341,7 +356,9 @@ export function Scene({ layout: l }: { layout: SceneLayout }) {
         </g>
       ))}
 
-      <path d={`M0 ${hz + 40}Q${w * 0.35} ${hz - 14} ${w} ${hz + 26}V${h}H0z`} fill="#4FB365" />
+      {sides.map((side) => (
+        <path key={side} transform={side} d={field} fill="#4FB365" />
+      ))}
       <g clipPath={`url(#${l.id}-field)`} stroke="#2E9E4F" strokeWidth={9 * l.scale} fill="none">
         {rows.map((r) => (
           <path key={r} d={`M${w / 2 + r * w * 0.035} ${hz - 20}L${w / 2 + r * w * 0.24} ${h}`} />
@@ -372,21 +389,6 @@ export function Scene({ layout: l }: { layout: SceneLayout }) {
         <House />
       </g>
 
-      <g transform={at(l.board, l.scale)}>
-        <g data-board>
-          <path d="M-96-60h10V0h-10zM86-60h10V0H86z" fill="#8A6239" />
-          <path d="M-124-176h248v122h-248z" fill="#fff" stroke="#17246B" strokeWidth={5} />
-          <text x={-106} y={-144} fontSize={21} fontWeight={500} fill="#17246B">
-            One order, tomatoes
-          </text>
-          <text x={-106} y={-100} fontSize={44} fontWeight={800} fill="#17246B">
-            <tspan data-count>{EXAMPLE_KG}</tspan> kg
-          </text>
-          <path d="M-106-86h212v16h-212z" fill="#CFE9F5" />
-          <rect data-fill x={-106} y={-86} width={212} height={16} fill="#2E9E4F" />
-        </g>
-      </g>
-
       {l.waiting.map((p, i) => (
         <g key={i} transform={at(p, l.scale)}>
           <Crate color={crates[i]} />
@@ -413,6 +415,22 @@ export function Scene({ layout: l }: { layout: SceneLayout }) {
 
       <g data-van data-path={vanPath(l)} data-scale={l.scale} transform={at(l.van, l.scale)}>
         <Van />
+      </g>
+
+      {/* After the van, so nothing ever drives over the total. */}
+      <g transform={at(l.board, l.scale)}>
+        <g data-board>
+          <path d="M-96-60h10V0h-10zM86-60h10V0H86z" fill="#8A6239" />
+          <path d="M-124-176h248v122h-248z" fill="#fff" stroke="#17246B" strokeWidth={5} />
+          <text x={-106} y={-144} fontSize={21} fontWeight={500} fill="#17246B">
+            One order, tomatoes
+          </text>
+          <text x={-106} y={-100} fontSize={44} fontWeight={800} fill="#17246B">
+            <tspan data-count>{EXAMPLE_KG}</tspan> kg
+          </text>
+          <path d="M-106-86h212v16h-212z" fill="#CFE9F5" />
+          <rect data-fill x={-106} y={-86} width={212} height={16} fill="#2E9E4F" />
+        </g>
       </g>
 
       {EXAMPLE_BUYERS.map((b, i) => (

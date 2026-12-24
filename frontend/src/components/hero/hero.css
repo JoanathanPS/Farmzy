@@ -1,14 +1,48 @@
-/* Static by default: reduced-motion visitors get the finished scene, then the story as a list. */
+/* The words and the scene are separate boxes in one grid, so the scene can never cover the words. */
 .hero {
-  position: relative;
+  --head: 4.5rem;
   background: var(--color-sky);
 }
 
+.hero-words {
+  padding: clamp(0.5rem, 2svh, 1.75rem) var(--gutter) 1rem;
+}
+
+.hero-step > :is(h1, h2) {
+  max-width: 15em;
+  font-size: clamp(2.35rem, min(6.4vw, 9.5svh), 6.25rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.hero-tamil {
+  margin-top: 0.8rem;
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+  font-weight: 600;
+}
+
+.hero-lede,
+.hero-beats p {
+  max-width: 32em;
+  margin-top: 0.5rem;
+  font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+  line-height: 1.4;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
 .hero-art {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 100svh;
+  position: relative;
+  height: clamp(20rem, 60svh, 36rem);
   overflow: hidden;
+  container-type: size;
 }
 
 .scene {
@@ -16,18 +50,14 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
 .scene-tall {
   display: none;
 }
 
-/* Order tags only appear while the story plays. In the still version they would cover the text. */
-.scene [data-slip] {
-  opacity: 0;
-}
-
-@media (max-aspect-ratio: 9999/10000) {
+@media (max-aspect-ratio: 7999/10000) {
   .scene-wide {
     display: none;
   }
@@ -36,69 +66,30 @@
   }
 }
 
-.hero-intro {
-  position: relative;
-  min-height: 100svh;
-  padding: clamp(5.5rem, 14svh, 8.5rem) var(--gutter) 0;
-}
-
-.hero h1 {
-  max-width: 9.5em;
-  font-size: clamp(2.6rem, min(6.4vw, 11svh), 6.25rem);
-  font-stretch: 112%;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-
-.hero-tamil {
-  margin-top: 0.9rem;
-  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
-  font-weight: 600;
-}
-
-.hero-lede {
-  max-width: 30em;
-  margin-top: 0.6rem;
-  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.4rem;
-}
-
-.hero-beats {
-  display: grid;
-  gap: 2.5rem;
-  padding: 4rem var(--gutter) 2rem;
-  background: #fff;
-}
-
-.hero-beats h2 {
-  max-width: 17em;
-  font-size: clamp(1.7rem, min(3.9vw, 7svh), 3.6rem);
-  font-stretch: 108%;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.hero-beats p {
-  max-width: 28em;
-  margin-top: 0.8rem;
-  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+/* Order tags only appear while the story plays. */
+.scene [data-slip] {
+  opacity: 0;
 }
 
 .hero-bill {
-  padding: 1rem var(--gutter) 4rem;
-  background: #fff;
+  position: absolute;
+  top: 2cqh;
+  right: max(var(--gutter), 6cqw);
+  width: min(24em, 88cqw);
+  font-size: clamp(0.8rem, 4.6cqh, 1.2rem);
 }
 
-.hero-bill .bill {
-  max-width: 26rem;
+/* Reduced motion: every step is listed above one finished scene. */
+.hero-beats {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+@media (max-aspect-ratio: 7999/10000) {
+  .hero-bill {
+    right: 6cqw;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -108,35 +99,34 @@
 
   .hero-stage {
     position: sticky;
-    top: 0;
-    height: 100svh;
-    overflow: hidden;
+    top: var(--head);
+    display: grid;
+    height: calc(100svh - var(--head));
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .hero-art {
+    height: auto;
+  }
+
+  .hero-words {
+    display: grid;
   }
 
   .hero-beats {
-    position: absolute;
-    inset: 0;
-    display: block;
-    padding: 0;
-    background: none;
+    display: contents;
+  }
+
+  .hero-step {
+    grid-area: 1 / 1;
+  }
+
+  .hero-beats .hero-step {
+    opacity: 0;
     pointer-events: none;
   }
 
-  .hero-beats li {
-    position: absolute;
-    top: clamp(5.5rem, 14svh, 8.5rem);
-    left: var(--gutter);
-    width: min(44rem, 52vw);
-    opacity: 0;
-  }
-
   .hero-bill {
-    position: absolute;
-    top: 12svh;
-    right: max(var(--gutter), 4vw);
-    width: min(24rem, 38vw);
-    padding: 0;
-    background: none;
     clip-path: inset(0% 0% 100% 0%);
   }
 
@@ -144,78 +134,56 @@
   .scene :is([data-board], [data-load], [data-neighbour], [data-van]) {
     opacity: 0;
   }
+}
 
-  @media (max-aspect-ratio: 9999/10000) {
-    .hero-beats li {
-      right: var(--gutter);
-      width: auto;
+/* Phones held sideways: words on the left, scene on the right. */
+@media (max-height: 36rem) and (min-aspect-ratio: 5/4) {
+  .hero {
+    --head: 3.5rem;
+  }
+
+  .hero-step > :is(h1, h2) {
+    font-size: clamp(1.7rem, 4.4vw, 2.6rem);
+  }
+
+  .hero-tamil,
+  .hero-lede,
+  .hero-beats p {
+    font-size: 1rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-stage {
+      grid-template: minmax(0, 1fr) / minmax(0, 11fr) minmax(0, 12fr);
     }
 
-    .hero-bill {
-      top: auto;
-      right: var(--gutter);
-      bottom: 1.25rem;
-      left: var(--gutter);
-      width: auto;
-      max-width: 26rem;
-      margin-inline: auto;
+    .hero-words {
+      padding-right: 1rem;
     }
   }
 }
 
-/* Phones held sideways: little height, so shrink the text and clear the ground under it. */
-@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
-  .hero-intro {
-    padding-top: 3.75rem;
-  }
-
-  .hero h1 {
-    font-size: 2rem;
+/* Small, short phones: drop the second headline so the scene keeps its room. */
+@media (max-height: 40rem) and (max-aspect-ratio: 5/4) {
+  .hero-step > :is(h1, h2) {
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
   }
 
   .hero-tamil {
-    margin-top: 0.4rem;
-    font-size: 1rem;
-  }
-
-  .hero-lede {
-    max-width: 25em;
-    margin-top: 0.2rem;
-    font-size: 1rem;
-    line-height: 1.35;
-  }
-
-  .hero-actions {
-    margin-top: 0.6rem;
-  }
-
-  .scene [data-homestead] {
     display: none;
   }
 
-  .hero-beats h2 {
-    font-size: 1.6rem;
+  .hero-lede,
+  .hero-beats p {
+    font-size: 1rem;
   }
 
-  .hero-bill .bill {
-    padding: 0.7rem 1rem calc(0.6rem + var(--tooth));
-    font-size: 0.95rem;
-    line-height: 1.35;
+  .hero-actions {
+    margin-top: 0.7rem;
   }
 
-  .hero-bill .bill tfoot tr:first-child :is(th, td) {
-    padding-top: 0.4rem;
-    font-size: 1.15rem;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-beats li {
-      top: 2.5rem;
-      width: 46vw;
-    }
-
-    .hero-bill {
-      top: 0.75rem;
-    }
+  .hero-bill {
+    font-size: clamp(0.7rem, 4.6cqh, 1.2rem);
+    line-height: 1.3;
   }
 }

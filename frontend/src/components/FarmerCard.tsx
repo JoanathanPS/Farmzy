@@ -57,7 +57,7 @@ export function FarmerCard() {
     <div className="border-[3px] border-ink bg-white">
       <div className="flex items-center justify-between gap-4 bg-ink px-5 py-3 text-white">
         <p className="font-semibold">Try it: the farmer’s screen</p>
-        <div className="on-dark flex" role="group" aria-label="Language">
+        <div className="flex outline-white [&_button]:outline-white" role="group" aria-label="Language">
           {(["en", "ta"] as const).map((code) => (
             <button
               key={code}
